@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <h2>EduManage</h2>
+            </div>
+
+            <p class="menu-title">MENU</p>
+
+            <nav>
+
+                <a href="#dashboard" class="nav-link active">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="#students" class="nav-link">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Students</span>
+                </a>
+
+                <a href="#registration" class="nav-link">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>Add Student</span>
+                </a>
+
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a href="#settings" class="nav-link">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+
+                <div class="profile">
+                    <div class="profile-avatar">OP</div>
+
+                    <div>
+                        <h4>Admin User</h4>
+                        <p>Administrator</p>
+                    </div>
+
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content" id="dashboard">
+
+            <!-- HEADER -->
+
+            <header class="topbar">
+
+                <div>
+                    <h2>Dashboard</h2>
+                    <p>Welcome back! Here's your student overview.</p>
+                </div>
+
+                <div class="top-actions">
+
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="topSearch"
+                            placeholder="Search anything...">
+                    </div>
+
+                    <button class="notification">
+                        <i class="fa-regular fa-bell"></i>
+                    </button>
+
+                    <div class="header-avatar">OP</div>
+
+                </div>
+
+            </header>
+
+
+            <!-- WELCOME SECTION -->
+
+            <section class="welcome-section">
+
+                <div>
+                    <h1>Good Morning, Admin! 👋</h1>
+                    <p>Manage your students and academic records in one place.</p>
+                </div>
+
+                <a href="#registration" class="primary-btn">
+                    <i class="fa-solid fa-plus"></i>
+                    Add New Student
+                </a>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <div class="stat-icon purple">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+
+                        <span class="stat-label">Total Students</span>
+                    </div>
+
+                    <h2 id="totalStudents">0</h2>
+
+                    <p>Registered students</p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+
+                        <span class="stat-label">Active Students</span>
+                    </div>
+
+                    <h2 id="activeStudents">0</h2>
+
+                    <p>Currently active</p>
+
+                </div>
+
+
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <div class="stat-icon pink">
+                            <i class="fa-solid fa-user-clock"></i>
+                        </div>
+
+                        <span class="stat-label">Inactive Students</span>
+                    </div>
+
+                    <h2 id="inactiveStudents">0</h2>
+
+                    <p>Inactive records</p>
+
+                </div>
+
+            </section>
+
+
+            <!-- STUDENT REGISTRATION -->
+
+            <section class="content-card" id="registration">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2 id="formTitle">Student Registration</h2>
+                        <p>Add new student information</p>
+                    </div>
+
+                    <i class="fa-solid fa-user-plus heading-icon"></i>
+
+                </div>
+
+
+                <form id="studentForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Full Name</label>
+
+                            <input type="text" id="studentName"
+                                placeholder="Enter student name" required>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label>Roll Number</label>
+
+                            <input type="text" id="rollNumber"
+                                placeholder="Enter roll number" required>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label>Email Address</label>
+
+                            <input type="email" id="email"
+                                placeholder="Enter email address" required>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label>Phone Number</label>
+
+                            <input type="tel" id="phone"
+                                placeholder="Enter phone number"
+                                pattern="[0-9]{10}"
+                                maxlength="10"
+                                required>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label>Department</label>
+
+                            <select id="department" required>
+                                <option value="">Select Department</option>
+                                <option>Computer Engineering</option>
+                                <option>Artificial Intelligence</option>
+                                <option>Data Science</option>
+                                <option>Information Technology</option>
+                                <option>Mechanical Engineering</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label>Year</label>
+
+                            <select id="year" required>
+                                <option value="">Select Year</option>
+                                <option>First Year</option>
+                                <option>Second Year</option>
+                                <option>Third Year</option>
+                                <option>Final Year</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-buttons">
+
+                        <button type="reset" class="secondary-btn"
+                            id="resetBtn">
+                            Reset
+                        </button>
+
+                        <button type="submit" class="primary-btn"
+                            id="submitBtn">
+
+                            <i class="fa-solid fa-plus"></i>
+                            Register Student
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- STUDENT TABLE -->
+
+            <section class="content-card" id="students">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Student Records</h2>
+                        <p>Manage your registered students</p>
+                    </div>
+
+                    <span class="view-all" id="recordCount">
+                        0 Records
+                    </span>
+
+                </div>
+
+
+                <!-- SEARCH -->
+
+                <div class="table-toolbar">
+
+                    <div class="table-search">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input type="text" id="searchStudent"
+                            placeholder="Search by name or roll number...">
+
+                    </div>
+
+                </div>
+
+
+                <!-- TABLE -->
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Student</th>
+                                <th>Roll No.</th>
+                                <th>Department</th>
+                                <th>Year</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="studentTable">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <div class="table-footer">
+
+                    <p id="tableInfo">Showing 0 students</p>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+
+            <footer>
+
+                <p>© 2026 EduManage. All rights reserved.</p>
+
+                <p>Student Management System</p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
